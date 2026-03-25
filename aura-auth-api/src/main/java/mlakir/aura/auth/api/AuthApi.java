@@ -1,0 +1,37 @@
+package mlakir.aura.auth.api;
+
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.tags.*;
+import jakarta.validation.*;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+
+import mlakir.aura.auth.dto.*;
+
+@Tag(name = "Авторизация")
+public interface AuthApi {
+
+    @PostMapping("/login")
+    @Operation(summary = "Аутентификация пользователя")
+    AuthResponseDto login(@Valid @RequestBody LoginRequestDto request);
+
+    @PostMapping("/register")
+    @Operation(summary = "Регистрация пользователя")
+    AuthResponseDto register(@Valid @RequestBody RegisterRequestDto request);
+
+    @PostMapping("/refresh")
+    @Operation(summary = "Обновление пары JWT токенов")
+    AuthResponseDto refresh(@Valid @RequestBody TokenRequestDto request);
+
+    @PostMapping("/logout")
+    @Operation(summary = "Удаление текущей активной сессии по access token из Authorization header")
+    void logout(
+        @Parameter(hidden = true)
+        @RequestHeader(HttpHeaders.AUTHORIZATION) String authorizationHeader
+    );
+
+    @PostMapping("/logout/all")
+    @Operation(summary = "Удаление всех активных сессий пользователя")
+    void logoutAll();
+
+}
