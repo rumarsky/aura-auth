@@ -1,0 +1,17 @@
+services:
+  database:
+    image: 'postgres:18-alpine'
+    container_name: ${DB_HOST:-database}
+    hostname: ${DB_HOST:-database}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-aura}
+      POSTGRES_PASSWORD: ${DB_PASS:-aura}
+      POSTGRES_DB: ${DB_NAME:-aura}
+    volumes:
+      - db:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+
+volumes:
+  db:
