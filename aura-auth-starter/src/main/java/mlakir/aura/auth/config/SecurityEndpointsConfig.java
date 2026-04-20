@@ -11,9 +11,9 @@ import org.springframework.boot.context.properties.*;
 public class SecurityEndpointsConfig {
 
     private List<String> permitAll = new ArrayList<>(List.of(
-        "/login",
-        "/register",
-        "/refresh",
+        "/auth/login",
+        "/auth/register",
+        "/auth/refresh",
         "/v3/api-docs/**",
         "/swagger-ui/**",
         "/swagger-ui.html",
