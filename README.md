@@ -58,6 +58,8 @@ Swagger доступен по `swagger-ui` после запуска прило�
 
 `aura-auth-starter` можно использовать как библиотеку для микросервисов, которым нужна JWT-проверка входящих запросов, типовые `ProblemDetail`-ответы на auth-ошибки, CORS-конфигурация и прокидывание `Authorization` заголовка в `OpenFeign`.
 
+Starter регистрируется через Spring Boot auto-configuration, поднимает дефолтный `SecurityFilterChain` раньше стандартной servlet security-конфигурации и не допускает создания дефолтного `inMemoryUserDetailsManager` с generated password в JWT-only сервисах.
+
 1. Добавить зависимость в `pom.xml` микросервиса:
 
 ```xml
