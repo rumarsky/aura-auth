@@ -20,7 +20,12 @@ import org.springframework.web.cors.*;
 
 @AutoConfiguration
 @EnableMethodSecurity
-@EnableConfigurationProperties({JwtVerificationConfig.class, CorsConfig.class})
+@EnableConfigurationProperties({
+    JwtVerificationConfig.class,
+    CorsConfig.class,
+    SecurityEndpointsConfig.class
+})
+@Import(SecurityAutoConfig.class)
 public class AuraAuthAutoConfiguration {
 
     @Bean

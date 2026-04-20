@@ -54,6 +54,72 @@ Swagger доступен по `swagger-ui` после запуска прило�
 
 Основной runtime-конфиг расположен в [aura-auth-service/src/main/resources/application.properties](/Users/glebmlakir/IdeaProjects/aura-auth/aura-auth-service/src/main/resources/application.properties).
 
+## Подключение стартера в другие микросервисы
+
+`aura-auth-starter` можно использовать как библиотеку для микросервисов, которым нужна JWT-проверка входящих запросов, типовые `ProblemDetail`-ответы на auth-ошибки, CORS-конфигурация и прокидывание `Authorization` заголовка в `OpenFeign`.
+
+1. Добавить зависимость в `pom.xml` микросервиса:
+
+```xml
+<dependency>
+    <groupId>mlakir</groupId>
+    <artifactId>aura-auth-starter</artifactId>
+    <version>${aura-auth.version}</version>
+</dependency>
+```
+
+2. Указать обязательные настройки JWT-валидации:
+
+```properties
+aura.security.jwt.verification.public-key=${JWT_PUBLIC_KEY}
+aura.security.jwt.verification.jwt-issuer=aura-auth
+aura.security.cors.allowed-origins=http://localhost:3000
+```
+
+3. При необходимости переопределить список публичных endpoints. Если свойство не задано, starter сам поднимет дефолтный `SecurityFilterChain` и откроет:
+
+- `/login`
+- `/register`
+- `/refresh`
+- `/v3/api-docs/**`
+- `/swagger-ui/**`
+- `/swagger-ui.html`
+- `/actuator/health`
+
+Пример кастомизации:
+
+```properties
+aura.security.endpoints.permit-all=/public/**,/actuator/health,/swagger-ui/**,/v3/api-docs/**
+```
+
+Если дефолтной политики недостаточно, микросервис может объявить собственный бин `SecurityFilterChain`, и тогда автоконфигурация стартера не будет применена.
+
+Для логина по username/password сервис по-прежнему должен сам определить `AuthenticationManager` и свой `AuthenticationProvider`, если ему нужна локальная форма аутентификации, а не только проверка входящих JWT.
+
+4. Если сервис хранит активные JWT-сессии в своей БД или кэше, нужно определить собственный бин `JwtAccessTokenSessionValidator`. Если бин не объявлен, starter использует permissive-реализацию и считает токен активным.
+
+Пример:
+
+```java
+@Component
+public class DbJwtAccessTokenSessionValidator implements JwtAccessTokenSessionValidator {
+
+    @Override
+    public boolean isActive(UUID accessJti) {
+        return true;
+    }
+}
+```
+
+Что дает starter после подключения:
+
+- `JwtFilter` для извлечения и валидации Bearer JWT из входящего запроса
+- `JwtClaimProvider` и `JwtParser` для доступа к claims токена
+- `ProblemDetail`-ответы для `401` и `403`
+- `CorsConfigurationSource`, собираемый из `aura.security.cors.*`
+- `OpenAPI` security scheme для Bearer JWT
+- `Feign` interceptor, автоматически пробрасывающий `Authorization` header в downstream-вызовы
+
 ## Ошибки
 
 Проект использует `aura-exception-starter` для унифицированного ответа в формате `ProblemDetail`.
