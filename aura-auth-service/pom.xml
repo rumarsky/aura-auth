@@ -22,6 +22,7 @@
     </properties>
 
     <dependencies>
+        <!-- Internal auth modules: contracts, shared logic, and reusable starter -->
         <dependency>
             <groupId>mlakir</groupId>
             <artifactId>aura-auth-api</artifactId>
@@ -38,6 +39,7 @@
             <version>${project.version}</version>
         </dependency>
 
+        <!-- Code generation and compile-time DTO/entity mapping -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -49,6 +51,7 @@
             <version>${mapstruct.version}</version>
         </dependency>
 
+        <!-- Core service runtime: REST API, persistence, security, validation, and observability -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -70,6 +73,7 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
+        <!-- OpenAPI generation and Swagger UI for the running auth service -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -81,6 +85,7 @@
             <version>2.6.0</version>
         </dependency>
 
+        <!-- Database migrations and PostgreSQL runtime driver -->
         <dependency>
             <groupId>org.liquibase</groupId>
             <artifactId>liquibase-core</artifactId>
@@ -91,7 +96,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- TESTS -->
+        <!-- Test stack for unit, Spring integration, and PostgreSQL container tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>

@@ -21,6 +21,7 @@
     </properties>
 
     <dependencies>
+        <!-- Reuse of shared auth contracts and common security logic -->
         <dependency>
             <groupId>mlakir</groupId>
             <artifactId>aura-auth-api</artifactId>
@@ -32,12 +33,14 @@
             <version>${project.version}</version>
         </dependency>
 
+        <!-- Code generation helpers -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>compile</scope>
         </dependency>
 
+        <!-- Starter runtime for exposing secured web endpoints -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -47,12 +50,13 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
+        <!-- HTTP integration with external services through Feign clients -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
 
-        <!-- TESTS -->
+        <!-- Test support for starter validation and integration scenarios -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>

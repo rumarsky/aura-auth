@@ -18,12 +18,14 @@
     </properties>
 
     <dependencies>
+        <!-- Code generation for DTOs and API models -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
         </dependency>
 
+        <!-- OpenAPI schema generation and Swagger UI for the auth API contract -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -35,6 +37,7 @@
             <version>2.6.0</version>
         </dependency>
 
+        <!-- Minimal test API for unit testing contract classes -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
