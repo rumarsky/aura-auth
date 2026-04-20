@@ -1,6 +1,6 @@
 services:
   database:
-    image: 'postgres:18-alpine'
+    image: 'postgres:16-alpine'
     container_name: ${DB_HOST:-database}
     hostname: ${DB_HOST:-database}
     restart: unless-stopped
