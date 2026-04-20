@@ -12,13 +12,19 @@ import mlakir.aura.auth.validator.*;
 import mlakir.aura.exception.*;
 import org.springframework.boot.autoconfigure.*;
 import org.springframework.boot.autoconfigure.condition.*;
+import org.springframework.boot.autoconfigure.security.servlet.*;
 import org.springframework.boot.context.properties.*;
 import org.springframework.context.annotation.*;
+import org.springframework.security.authentication.*;
 import org.springframework.security.config.annotation.method.configuration.*;
+import org.springframework.security.core.*;
 import org.springframework.security.web.access.*;
 import org.springframework.web.cors.*;
 
-@AutoConfiguration
+@AutoConfiguration(before = {
+    SecurityAutoConfiguration.class,
+    UserDetailsServiceAutoConfiguration.class
+})
 @EnableMethodSecurity
 @EnableConfigurationProperties({
     JwtVerificationConfig.class,
@@ -27,6 +33,23 @@ import org.springframework.web.cors.*;
 })
 @Import(SecurityAutoConfig.class)
 public class AuraAuthAutoConfiguration {
+
+    @Bean
+    @ConditionalOnMissingBean(AuthenticationProvider.class)
+    public AuthenticationProvider auraAuthFallbackAuthenticationProvider() {
+        return new AuthenticationProvider() {
+            @Override
+            public Authentication authenticate(Authentication authentication)
+                throws AuthenticationException {
+                return null;
+            }
+
+            @Override
+            public boolean supports(Class<?> authentication) {
+                return false;
+            }
+        };
+    }
 
     @Bean
     @ConditionalOnMissingBean
