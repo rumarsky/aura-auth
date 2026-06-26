@@ -37,6 +37,11 @@ public class AuthController implements AuthApi {
 
     @Override
     @PreAuthorize("isAuthenticated()")
+    public void validateAccessToken() {
+    }
+
+    @Override
+    @PreAuthorize("isAuthenticated()")
     public void logoutAll() {
         authService.logoutAll();
     }

@@ -31,6 +31,7 @@
 - `POST /register` - регистрация пользователя.
 - `POST /refresh` - обновление пары access/refresh JWT.
 - `POST /logout` - завершение текущей сессии по access token.
+- `GET /validate` - проверка валидности access token.
 - `POST /logout/all` - завершение всех активных сессий пользователя.
 
 Swagger доступен по `swagger-ui` после запуска приложения.
@@ -52,7 +53,7 @@ Swagger доступен по `swagger-ui` после запуска прило�
 - `DB_PASS` - пароль базы данных.
 - `SERVER_PORT` - HTTP-порт сервиса.
 
-Основной runtime-конфиг расположен в [aura-auth-service/src/main/resources/application.properties](/Users/glebmlakir/IdeaProjects/aura-auth/aura-auth-service/src/main/resources/application.properties).
+Основной runtime-конфиг расположен в [aura-auth-service/src/main/resources/application.properties].
 
 ## Подключение стартера в другие микросервисы
 

@@ -30,6 +30,10 @@ public interface AuthApi {
         @RequestHeader(HttpHeaders.AUTHORIZATION) String authorizationHeader
     );
 
+    @GetMapping("/auth/validate")
+    @Operation(summary = "Проверка валидности access token из Authorization header")
+    void validateAccessToken();
+
     @PostMapping("/auth/logout/all")
     @Operation(summary = "Удаление всех активных сессий пользователя")
     void logoutAll();
